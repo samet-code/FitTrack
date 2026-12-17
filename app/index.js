@@ -1,0 +1,1 @@
+import React from 'react';import {Redirect} from 'expo-router';import {useAuth} from '../context/AuthContext';import {Yukleniyor} from '../components/UI';export default function Index(){const {user,loading}=useAuth();if(loading)return <Yukleniyor/>;return <Redirect href={user?'/dashboard':'/giris'}/>;}

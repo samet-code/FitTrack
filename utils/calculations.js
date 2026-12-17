@@ -1,0 +1,9 @@
+export function yerelTarih(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+export function sureFormatla(seconds=0) { const n=Math.max(0,Math.floor(seconds||0)); return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':'); }
+export function sayiFormatla(number=0) { return Number(number||0).toLocaleString('tr-TR'); }
+export function adimMesafesi(steps=0) { return steps*0.7/1000; }
+export function hizHesapla(km, seconds) { return seconds>0?km/(seconds/3600):0; }
+export function kaloriHesapla(type, seconds) { return Math.round((seconds||0)/60*({Yürüyüş:4,Koşu:9,Bisiklet:6}[type]||4)); }
+export function haversine(a,b) { const R=6371000, rad=d=>d*Math.PI/180, dLat=rad(b.latitude-a.latitude), dLon=rad(b.longitude-a.longitude), h=Math.sin(dLat/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(dLon/2)**2; return 2*R*Math.asin(Math.sqrt(Math.min(1,h))); }
+export function toplamHesapla(items=[]) { return items.reduce((a,x)=>({steps:a.steps+(x.steps||0),duration:a.duration+(x.duration||0),distance:a.distance+(x.distance||0),calories:a.calories+(x.calories||0)}),{steps:0,duration:0,distance:0,calories:0}); }
+export function tarihAraligi(items=[], days=7) { const from=new Date(); from.setHours(0,0,0,0); from.setDate(from.getDate()-days+1); return Array.from({length:days},(_,i)=>{const d=new Date(from);d.setDate(d.getDate()+i);const date=yerelTarih(d), list=items.filter(a=>a.date===date);return {date,label:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()],...toplamHesapla(list)}}); }
