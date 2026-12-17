@@ -4,7 +4,7 @@ Expo Router ve JavaScript ile fiziksel aktivite takip uygulaması. Görsel düze
 
 ## Web sürümü
 
-Web önizlemesi GitHub Pages üzerinde yayınlanır. Kaynak depoya yapılan `main` push'ları `.github/workflows/pages.yml` ile web sürümünü derleyip yayınlar. Firebase yapılandırma değerlerini GitHub deposunda **Settings → Secrets and variables → Actions** bölümüne `EXPO_PUBLIC_FIREBASE_API_KEY`, `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN`, `EXPO_PUBLIC_FIREBASE_PROJECT_ID`, `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET`, `EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` ve `EXPO_PUBLIC_FIREBASE_APP_ID` adlarıyla ekle.
+Web önizlemesi GitHub Pages üzerinde yayınlanır. Kaynak depoya yapılan `main` push'ları `.github/workflows/pages.yml` ile web sürümünü derleyip yayınlar. Firebase web yapılandırması istemci uygulaması için `config/firebase.js` içinde varsayılan olarak tanımlıdır; yerelde `.env` ile üzerine yazılabilir.
 
 `npm run build:web` web çıktısını `dist/` klasörüne üretir. `dist/`, derleme çıktısı olduğu için depoya eklenmez. GitHub Pages, mobil GPS haritası ve cihaz bildirimlerini desteklemez; bu özellikler Expo Go/native uygulamada kullanılabilir.
 
