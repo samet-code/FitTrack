@@ -37,7 +37,7 @@
       "baseUrl": "/FitTrack"
     },
     "web": {
-      "output": "static"
+      "output": "single"
     }
   }
 }
